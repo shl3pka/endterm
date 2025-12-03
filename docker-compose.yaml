@@ -1,0 +1,28 @@
+services:
+  backend-service:
+    build: .
+    image: "my-backend-spring-project-iso"
+    container_name: 'project-backend-container1'
+    depends_on:
+      - database-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/endtermDB
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "true"
+    ports:
+      - "5555:8083"
+
+  database-service:
+    image: 'postgres'
+    container_name: 'project-database-container1'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: endtermDB
+    ports:
+      - "2345:5432"
+
+
+
